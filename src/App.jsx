@@ -3,12 +3,17 @@ export default function App(){
 
     const[newItem, setNewItem] = useState("")
     const [todos, setTodos] = useState([])
+
 function handleSubmit(e){
     e.preventDefault()
     const newTodo = {id : crypto.randomUUID(), title: newItem, completed: false}
     setTodos([...todos, newTodo])
     setNewItem("")    
     }
+
+function deleteTodo(id){
+    setTodos(todos.filter(todo => todo.id !== id))
+}
 
 return (
 <>
@@ -31,7 +36,7 @@ return (
         <li key={todo.id}>
         <input id={todo.id} type="checkbox" checked={todo.completed}/>
         <label htmlFor={todo.id}>{todo.title}</label>
-        <button>Delete</button>
+        <button onClick = {() => deleteTodo(todo.id)}>Delete</button>
     </li>
 ))}
 </ul>
